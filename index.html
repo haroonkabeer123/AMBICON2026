@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMBICON 2026 Delegate Transport — Routes &amp; Timings</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 antialiased selection:bg-teal-600 selection:text-white min-h-screen flex flex-col">
+
+  <!-- ==================== 1. TOP BRAND HEADER ==================== -->
+  <header class="bg-white border-b border-slate-200 pt-7 pb-5 px-4">
+    <div class="max-w-4xl mx-auto">
+      <!-- Top-Center Broad AMBICON 2026 Logo -->
+      <div class="flex flex-col items-center justify-center text-center">
+        <img
+          id="ambiconLogoImg"
+          src="ambicon2026.jpg"
+          alt="AMBICON 2026"
+          class="w-[84%] max-w-[340px] h-auto object-contain mx-auto"
+          onerror="this.classList.add('hidden'); document.getElementById('ambiconFallback').classList.remove('hidden');"
+        />
+        <div id="ambiconFallback" class="hidden flex flex-col items-center justify-center py-1">
+          <div class="text-2xl sm:text-3xl font-black tracking-tight text-[#0B1F3A]">
+            AMBICON <span class="text-amber-500">2026</span>
+          </div>
+          <div class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-slate-600 mt-0.5">
+            33rd Annual National Conference of AMBI
+          </div>
+        </div>
+      </div>
+
+      <!-- Centered Horizontal Host Lockup (AIIMS Mangalagiri) -->
+      <div class="mt-3.5 flex items-center justify-center gap-3.5">
+        <!-- Left: Circular-Masked AIIMS Mangalagiri Crest -->
+        <div class="w-14 h-14 rounded-full overflow-hidden shrink-0 flex items-center justify-center bg-white">
+          <img
+            id="aiimsLogoImg"
+            src="aiimsmng.jpg"
+            alt="AIIMS Mangalagiri"
+            class="w-full h-full object-cover scale-[1.03]"
+            onerror="this.classList.add('hidden'); document.getElementById('aiimsFallback').classList.remove('hidden');"
+          />
+          <span
+            id="aiimsFallback"
+            class="hidden w-full h-full flex items-center justify-center bg-gradient-to-br from-[#0B1F3A] to-[#0D5C63] text-white font-black text-xs tracking-wider"
+          >
+            AIIMS
+          </span>
+        </div>
+
+        <!-- Subtle Vertical Divider -->
+        <div class="h-9 w-px bg-slate-200 shrink-0"></div>
+
+        <!-- Right-Shifted 3-Line Text Block -->
+        <div class="text-left">
+          <p class="text-[10px] font-bold uppercase tracking-widest text-teal-700">
+            HOSTED BY
+          </p>
+          <p class="text-[15px] font-bold text-slate-900 leading-tight">
+            AIIMS Mangalagiri
+          </p>
+          <p class="text-[11.5px] font-medium text-slate-500">
+            Mangalagiri, Andhra Pradesh
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO BANNER ==================== -->
+  <section
+    aria-label="Transport Overview"
+    class="bg-gradient-to-br from-[#0B1F3A] via-[#102E52] to-[#0D5C63] px-4 py-7 text-center text-white shadow-inner"
+  >
+    <div class="max-w-3xl mx-auto flex flex-col items-center">
+      <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-amber-300/40 text-[#FBBF24] text-[11px] sm:text-xs font-extrabold uppercase tracking-widest mb-3">
+        DELEGATE SHUTTLE PORTAL
+      </span>
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight uppercase leading-tight">
+        AMBICON 2026 DELEGATE TRANSPORT
+      </h1>
+      <h2 class="mt-1 text-sm sm:text-base font-extrabold tracking-widest uppercase text-[#FBBF24]">
+        ROUTES AND TIMINGS
+      </h2>
+      <p class="mt-3 text-xs sm:text-sm text-slate-100/95 max-w-2xl leading-relaxed">
+        Select your conference date and trip window below to check boarding stops, indicative timings, and live Google Maps routes.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== 3. MAIN SCHEDULE WORKSPACE ==================== -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Control Card: Dates + Trip Switcher + Search + Centered Corridor Header -->
+    <section aria-label="Route Controls" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-4 sm:p-6 mb-6">
+
+      <!-- 4 Strictly Center-Aligned Date Selector Cards -->
+      <div id="dateGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" role="tablist" aria-label="Conference Dates">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Footnote Immediately Beneath the 4 Date Boxes -->
+      <p class="text-center text-xs text-slate-500 mt-2">
+        * +2 additional morning shuttle trips available on 10 &amp; 11 Dec
+      </p>
+
+      <!-- Segmented Trip Switcher -->
+      <div id="tripSwitcher" class="mt-4 pt-4 border-t border-slate-100" role="tablist" aria-label="Trip Window">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Stop / Bus Quick Search Bar -->
+      <div class="mt-4 relative max-w-lg mx-auto">
+        <span class="pointer-events-none absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </span>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Search by stop or bus (e.g., Benz Circle, Novotel, PVP Mall)..."
+          class="w-full pl-10 pr-9 py-2.5 text-sm bg-slate-50 focus:bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-600 transition"
+        />
+        <button
+          id="clearSearchBtn"
+          type="button"
+          aria-label="Clear search"
+          class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-700 cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Centered Corridor Header & Summary Pill -->
+      <div id="sectionHeader" class="text-center mt-5 mb-4 pt-4 border-t border-slate-100">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Return Trips Campus Boarding Banner -->
+      <div id="returnCallout" class="hidden bg-amber-50 border border-amber-200/80 text-amber-900 rounded-xl p-3.5 text-center text-xs sm:text-sm mb-2 leading-relaxed">
+        Return shuttles depart directly from AIIMS Mangalagiri campus along the reverse morning corridors. Separate Google Maps route links are not required for campus departures—simply board your designated bus at the campus pickup bay.
+      </div>
+    </section>
+
+    <!-- Bus Route Cards Container -->
+    <section id="cardsContainer" aria-live="polite">
+      <!-- Populated by JS -->
+    </section>
+
+  </main>
+
+  <!-- ==================== 4. FOOTER ==================== -->
+  <footer class="bg-slate-900 text-slate-300 py-6 px-4 text-center text-xs sm:text-sm border-t border-slate-800 mt-auto">
+    <div class="max-w-3xl mx-auto space-y-1.5">
+      <p>
+        Timings are indicative and subject to city traffic. Delegates are requested to arrive at boarding points <span class="text-[#FBBF24] font-semibold">10 minutes prior</span> to scheduled departure.
+      </p>
+      <p class="text-teal-400 font-semibold">
+        AMBICON 2026 • Hosted by AIIMS Mangalagiri
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /**
+     * COMPLETE 4-DAY TRANSPORT SCHEDULE DATA & LIVE GOOGLE MAPS LINKS
+     */
+    const TRANSPORT_DATA = {
+      dec9: {
+        dayLabel: "DAY 1",
+        dateLabel: "9 Dec 2026",
+        fullDateLabel: "9 December 2026",
+        busBadge: "4 Buses",
+        trips: {
+          morning: [
+            {
+              id: "dec9-morning-bus1",
+              busName: "BUS 1",
+              startTime: "7:30 AM",
+              iconImg: "",
+              mapUrl: "https://www.google.com/maps/d/u/0/edit?mid=1O1tJV6jaRULsMtD-VN5PcwXwpEiqLCM&usp=sharing",
+              stops: [
+                { order: 1, name: "PVP Mall", time: "7:30 AM" },
+                { order: 2, name: "DV Manor", time: "7:35 AM" },
+                { order: 3, name: "Benz Circle", time: "7:45 AM" },
+                { order: 4, name: "AIIMS Mangalagiri – delegate drop-off", time: "8:15 AM" }
+              ]
+            },
+            {
+              id: "dec9-morning-bus2",
+              busName: "BUS 2",
+              startTime: "7:30 AM",
+              iconImg: "",
+              mapUrl: "https://www.google.com/maps/d/u/0/edit?mid=1mF6FYHJ5qhsouybw5Cq3GCKQ1HzLb20&usp=sharing",
+              stops: [
+                { order: 1, name: "Lemon Tree, Vijayawada", time: "7:30 AM" },
+                { order: 2, name: "Railway Station", time: "7:35 AM" },
+                { order: 3, name: "Bus Stand", time: "7:40 AM" },
+                { order: 4, name: "Varadhi", time: "7:50 AM" },
+                { order: 5, name: "AIIMS Mangalagiri – delegate drop-off", time: "8:15 AM" }
+              ]
+            },
+            {
+              id: "dec9-morning-bus3",
+              busName: "BUS 3",
+              startTime: "7:30 AM",
+              iconImg: "",
+              mapUrl: "https://www.google.com/maps/d/u/0/edit?mid=1eTz8ya8jLFWW7uyzEm_ceJsdGm_YkPs&usp=sharing",
+              stops: [
+                { order: 1, name: "NTR University", time: "7:30 AM" },
+                { order: 2, name: "Novotel", time: "7:35 AM" },
+                { order: 3, name: "Ramesh Hospitals", time: "7:40 AM" },
+                { order: 4, name: "Benz Circle", time: "7:45 AM" },
+                { order: 5, name: "AIIMS Mangalagiri – delegate drop-off", time: "8:15 AM" }
+              ]
+            },
+            {
+              id: "dec9-morning-bus4",
+              busName: "BUS 4",
+              startTime: "7:30 AM",
+              iconImg: "",
+              mapUrl: "https://www.google.com/maps/d/u/0/edit?mid=1GanzCzfhYgQ58h2XReQVIwbSWBb2afU&usp=sharing",
+              stops: [
+                { order: 1, name: "Tadepalli – start of local trip", time: "7:45 AM" },
+                { order: 2, name: "Deepika Restaurant", time: "8:00 AM" },
+                { order: 3, name: "Happy Resort", time: "8:05 AM" },
+                { order: 4, name: "AIIMS Mangalagiri – final drop-off", time: "8:15 AM" }
+              ]
+            }
+          ],
+          additional: [],
+          return: [
+            {
+              id: "dec9-return-bus1",
+              busName: "BUS 1",
+              startTime: "5:00 PM",
+              iconImg: "",
+              mapUrl: "",
+              stops: [
+                { order: 1, name: "AIIMS Mangalagiri", time: "5:00 PM" },
+                { order: 3, name: "Benz Circle", time: "5:25 PM" },
+                { order: 4, name: "DV Manor", time: "5:30 PM" },
+                { order: 5, name: "PVP Mall", time: "5:35 PM" }
+              ]
+            },
+            {
+              id: "dec9-return-bus2",
+              busName: "BUS 2",
+              startTime: "5:00 PM",
+              iconImg: "",
+              mapUrl: "",
+              stops: [
+                { order: 1, name: "AIIMS Mangalagiri", time: "5:00 PM" },
+                { order: 2, name: "Happy Resort", time: "5:10 PM" },
+                { order: 3, name: "Deepika Restaurant", time: "5:15 PM" },
+                { order: 4, name: "Tadepalli", time: "5:30 PM" }
+              ]
+            },
+            {
+              id: "dec9-return-bus3",
+              busName: "BUS 3",
+              startTime: "5:00 PM",
+              iconImg: "",
+              mapUrl: "",
+              stops: [
+                { order: 1, name: "AIIMS Mangalagiri", time: "5:00 PM" },
+                { order: 2, name: "Benz Circle", time: "5:15 PM" },
+                { order: 3, name: "Ramesh Hospitals", time: "5:20 PM" },
+                { order: 4, name: "Novotel", time: "5:25 PM" },
+                { order: 5, name: "NTR University", time: "5:30 PM" }
+              ]
+            },
+            {
+              id: "dec9-return-bus4",
+              busName: "BUS 4",
+              startTime: "5:00 PM",
+              iconImg: "",
+              mapUrl: "",
+              stops: [
+                { order: 1, name: "AIIMS Mangalagiri", time: "5:00 PM" },
+                { order: 4, name: "Varadhi", time: "5:15 PM" },
+                { order: 5, name: "Bus Stand", time: "5:25 PM" },
+                { order: 6, name: "Railway Station", time: "5:35 PM" },
+                { order: 7, name: "Lemon Tree, Vijayawada", time: "5:40 PM" }
+              ]
+            }
+          ]
+        }
+      },
+
+      dec10: {
+        dayLabel: "DAY 2",
+        dateLabel: "10 Dec 2026",
+        fullDateLabel: "10 December 2026",
+        busBadge: "5 Buses*",
+        trips: {
+          morning: [
+            {
+              id: "dec10-morning-bus1",
+              busName: "BUS 1",
+              startTime: "6:30 AM",
+              iconImg: "",
+              mapUrl: "https://www.google.com/maps/d/u/0/edit?mid=1SZiM5OKk4D_7IWTrv0T067FdRJGbZTk&usp=sharing",
+              stops: [
+                { order: 1, name: "Novotel", time: "6:15 AM" },
+                { order: 2, name: "PVP Mall", time: "6:30 AM" },
+                { order: 3, name: "DV Manor", time: "6:35 AM" },
+                { order: 4, name: "Benz Circle", time: "6:45 AM" },
+                { order: 5, name: "Happy Resort", time: "7:10 AM" },
+                { order: 6, name: "AIIMS Mangalagiri – delegate drop-off", time: "7:15 AM" }
+              ]
+            },
+            {
+              id: "dec10-morning-bus2",
+              busName: "BUS 2",
+              startTime: "6:30 AM",
+              iconImg: "",
+              mapUrl: "https://www.google.com/maps/d/u/0/edit?mid=1Bj47V-BxGnnVFNFjx1hPZMtjCBxa4SY&usp=sharing",
+              stops: [
+                { order: 1, name: "Lemon Tree, Vijayawada", time: "6:30 AM" },
+                { order: 2, name: "Railway Station", time: "6:35 AM" },
+                { order: 3, name: "Bus Stand", time: "6:40 AM" },
+                { order: 4, name: "Varadhi", time: "6:50 AM" },
+                { order: 5, name: "Tadepalli – Fortune grand", time: "7:05 AM" },
+                { order: 6, name: "Deepika Restaurant / nearby pickup point", time: "7:10 AM" },
+                { order: 7, name: "AIIMS Mangalagiri – delegate drop-off", time: "7:15 AM" }
+              ]
+            },
+            {
+              id: "dec10-morning-bus3",
+              busName: "BUS 3",
+              startTime: "7:30 AM",
+              iconImg: "",
+              mapUrl: "https://www.google.com/maps/d/u/0/edit?mid=1NLC0OmqB5hyOQ_iT0oGQfT4odt_Zfus&usp=sharing",
+              stops: [
+                { order: 1, name: "NTR University", time: "7:30 AM" },
+                { order: 2, name: "Novotel", time: "7:35 AM" },
+                { order: 3, name: "Ramesh Hospitals", time: "7:40 AM" },
+                { order: 4, name: "Benz Circle", time: "7:45 AM" },
+                { order: 5, name: "AIIMS Mangalagiri – delegate drop-off", time: "8:15 AM" }
+              ]
+            },
+            {
+              id: "dec10-morning-bus4",
+              busName: "BUS 4",
+              startTime: "7:30 AM",
+              iconImg: "",
+              mapUrl: "https://www.google.com/maps/d/u/0/edit?mid=1u-HX4fqU28ja55yDaPujz7iY-v25E5U&usp=sharing",
+              stops: [
+                { order: 1, name: "Lemon Tree, Vijayawada", time: "7:30 AM" },
+                { order: 2, name: "Railway station control room circle", time: "7:35 AM" },
+                { order: 3, name: "Bus Stand", time: "7:45 AM" },
+                { order: 4, name: "Varadhi", time: "8:00 AM" },
+                { order: 7, name: "AIIMS Mangalagiri – delegate drop-off", time: "8:15 AM" }
+              ]
+            },
+            {
+              id: "dec10-morning-bus5",
+              busName: "BUS 5",
+              startTime: "7:30 AM",
+              iconImg: "",
+              mapUrl: "https://www.google.com/maps/d/u/0/edit?mid=1EecKt8PzcYn0tQ9Qaf9VZelZOKRz25Q&usp=sharing",
+              stops: [
+                { order: 1, name: "PVP Mall", time: "7:30 AM" },
+                { order: 2, name: "DV Manor", time: "7:35 AM" },
+                { order: 3, name: "Benz Circle", time: "7:45 AM" },
+                { order: 6, name: "AIIMS Mangalagiri – delegate drop-off", time: "8:15 AM" }
+              ]
+            }
+          ],
+          additional: [
+            {
+              id: "dec10-add-bus1",
+              busName: "BUS 1 (Additional Trip)",
+              startTime: "7:45 AM",
+              iconImg: "",
+              mapUrl: "https://www.google.com/maps/d/u/0/edit?mid=1wuQzHweK8kHGWOS8hA1-WIXHVEuHULA&usp=sharing",
+              stops: [
+                { order: 1, name: "PVP Mall", time: "7:45 AM" },
+                { order: 2, name: "DV Manor", time: "7:50 AM" },
+                { order: 3, name: "Benz Circle", time: "8:00 AM" },
+                { order: 5, name: "Happy Resort", time: "8:10 AM" },
+                { order: 6, name: "AIIMS Mangalagiri – delegate drop-off", time: "8:15 AM" }
+              ]
+            },
+            {
+              id: "dec10-add-bus2",
+              busName: "BUS 2 (Additional Local Trip)",
+              startTime: "7:45 AM",
+              iconImg: "",
+              mapUrl: "https://www.google.com/maps/d/u/0/edit?mid=1rIvbDo0647DY1-nDamgbx5gesWwSlUU&usp=sharing",
+              stops: [
+                { order: 1, name: "Tadepalli – start of local trip", time: "7:45 AM" },
+                { order: 2, name: "Deepika Restaurant", time: "7:55 AM" },
+                { order: 3, name: "Happy Resort", time: "8:05 AM" },
+                { order: 4, name: "AIIMS Mangalagiri – final drop-off", time: "8:15 AM" }
+              ]
+            }
+          ],
+          return: [
+            {
+              id: "dec10-return-bus1-5",
+              busName: "BUS 1 & 5",
+              startTime: "9:00 PM",
+              iconImg: "",
+              mapUrl: "",
+              stops: [
+                { order: 1, name: "AIIMS Mangalagiri", time: "9:00 PM" },
+                { order: 2, name: "Benz Circle", time: "9:25 PM" },
+                { order: 3, name: "DV Manor", time: "9:30 PM" },
+                { order: 4, name: "PVP Mall", time: "9:35 PM" }
+              ]
+            },
+            {
+              id: "dec10-return-bus2",
+              busName: "BUS 2",
+              startTime: "9:00 PM",
+              iconImg: "",
+              mapUrl: "",
+              stops: [
+                { order: 1, name: "AIIMS Mangalagiri", time: "9:00 PM" },
+                { order: 2, name: "Happy Resort", time: "9:10 PM" },
+                { order: 3, name: "Deepika Restaurant", time: "9:15 PM" },
+                { order: 4, name: "Tadepalli – start of local trip", time: "9:30 PM" }
+              ]
+            },
+            {
+              id: "dec10-return-bus3",
+              busName: "BUS 3",
+              startTime: "9:00 PM",
+              iconImg: "",
+              mapUrl: "",
+              stops: [
+                { order: 1, name: "AIIMS Mangalagiri", time: "9:00 PM" },
+                { order: 2, name: "Benz Circle", time: "9:15 PM" },
+                { order: 3, name: "Ramesh Hospitals", time: "9:20 PM" },
+                { order: 4, name: "Novotel", time: "9:25 PM" },
+                { order: 5, name: "NTR University", time: "9:30 PM" }
+              ]
+            },
+            {
+              id: "dec10-return-bus4",
+              busName: "BUS 4",
+              startTime: "9:00 PM",
+              iconImg: "",
+              mapUrl: "",
+              stops: [
+                { order: 1, name: "AIIMS Mangalagiri", time: "9:00 PM" },
+                { order: 4, name: "Varadhi", time: "9:15 PM" },
+                { order: 5, name: "Bus Stand", time: "9:25 PM" },
+                { order: 6, name: "Railway Station", time: "9:35 PM" },
+                { order: 7, name: "Lemon Tree, Vijayawada", time: "9:40 PM" }
+              ]
+            }
+          ]
+        }
+      },
+
+      dec11: {
+        dayLabel: "DAY 3",
+        dateLabel: "11 Dec 2026",
+        fullDateLabel: "11 December 2026",
+        busBadge: "5 Buses*",
+        trips: {
+          morning: [
+            {
+              id: "dec11-morning-bus1",
+              busName: "BUS 1",
+              startTime: "6:30 AM",
+              iconImg: "",
+              mapUrl: "https://www.google.com/maps/d/u/0/edit?mid=11ze5re38y1XP3uwLsP3zRPO7RWD6Yks&usp=sharing",
+              stops: [
+                { order: 1, name: "Novotel", time: "6:15 AM" },
+                { order: 2, name: "PVP Mall", time: "6:30 AM" },
+                { order: 3, name: "DV Manor", time: "6:35 AM" },
+                { order: 4, name: "Benz Circle", time: "6:45 AM" },
+                { order: 5, name: "Happy Resort", time: "7:10 AM" },
+                { order: 6, name: "AIIMS Mangalagiri – delegate drop-off", time: "7:15 AM" }
+              ]
+            },
+            {
+              id: "dec11-morning-bus2",
+              busName: "BUS 2",
+              startTime: "6:30 AM",
+              iconImg: "",
+              mapUrl: "https://www.google.com/maps/d/u/0/edit?mid=1XUK4YpAYhwFY5u2YT-zIIXglms59phk&usp=sharing",
+              stops: [
+                { order: 1, name: "Lemon Tree, Vijayawada", time: "6:30 AM" },
+                { order: 2, name: "Railway Station", time: "6:35 AM" },
+                { order: 3, name: "Bus Stand", time: "6:40 AM" },
+                { order: 4, name: "Varadhi", time: "6:50 AM" },
+                { order: 5, name: "Tadepalli – Fortune grand", time: "7:05 AM" },
+                { order: 6, name: "Deepika Restaurant / nearby pickup point", time: "7:10 AM" },
+                { order: 7, name: "AIIMS Mangalagiri – delegate drop-off", time: "7:15 AM" }
+              ]
+            },
+            {
+              id: "dec11-morning-bus3",
+              busName: "BUS 3",
+              startTime: "7:30 AM",
+              iconImg: "",
+              mapUrl: "https://www.google.com/maps/d/u/0/edit?mid=1uhJqQSytv6NRw6F9HD3Nb1V3ANUSe3c&usp=sharing",
+              stops: [
+                { order: 1, name: "NTR University", time: "7:30 AM" },
+                { order: 2, name: "Novotel", time: "7:35 AM" },
+                { order: 3, name: "Ramesh Hospitals", time: "7:40 AM" },
+                { order: 4, name: "Benz Circle", time: "7:45 AM" },
+                { order: 5, name: "AIIMS Mangalagiri – delegate drop-off", time: "8:15 AM" }
+              ]
+            },
+            {
+              id: "dec11-morning-bus4",
+              busName: "BUS 4",
+              startTime: "7:30 AM",
+              iconImg: "",
+              mapUrl: "https://www.google.com/maps/d/u/0/edit?mid=1HQbljVblXcTdf9sxMVTVQdKE7d8IE24&usp=sharing",
+              stops: [
+                { order: 1, name: "Lemon Tree, Vijayawada", time: "7:30 AM" },
+                { order: 2, name: "Railway station control room circle", time: "7:35 AM" },
+                { order: 3, name: "Bus Stand", time: "7:45 AM" },
+                { order: 4, name: "Varadhi", time: "8:00 AM" },
+                { order: 7, name: "AIIMS Mangalagiri – delegate drop-off", time: "8:15 AM" }
+              ]
+            },
+            {
+              id: "dec11-morning-bus5",
+              busName: "BUS 5",
+              startTime: "7:30 AM",
+              iconImg: "",
+              mapUrl: "https://www.google.com/maps/d/u/0/edit?mid=14MAOruP3hlIG1mdt7lhsyCG9FoPw-jw&usp=sharing",
+              stops: [
+                { order: 1, name: "PVP Mall", time: "7:30 AM" },
+                { order: 2, name: "DV Manor", time: "7:35 AM" },
+                { order: 3, name: "Benz Circle", time: "7:45 AM" },
+                { order: 6, name: "AIIMS Mangalagiri – delegate drop-off", time: "8:15 AM" }
+              ]
+            }
+          ],
+          additional: [
+            {
+              id: "dec11-add-bus1",
+              busName: "BUS 1 (Additional Trip)",
+              startTime: "7:45 AM",
+              iconImg: "",
+              mapUrl: "https://www.google.com/maps/d/u/0/edit?mid=1-63pglMk_MnRLaRsuGV6wDZcsf2DkpA&usp=sharing",
+              stops: [
+                { order: 1, name: "PVP Mall", time: "7:45 AM" },
+                { order: 2, name: "DV Manor", time: "7:50 AM" },
+                { order: 3, name: "Benz Circle", time: "8:00 AM" },
+                { order: 4, name: "AIIMS Mangalagiri – delegate drop-off", time: "8:15 AM" }
+              ]
+            },
+            {
+              id: "dec11-add-bus2",
+              busName: "BUS 2 (Additional Local Trip)",
+              startTime: "7:30 AM",
+              iconImg: "",
+              mapUrl: "https://www.google.com/maps/d/u/0/edit?mid=10gSkqGF6U5tHcfuDVknJpOkttalnOcE&usp=sharing",
+              stops: [
+                { order: 1, name: "Tadepalli – start of local trip", time: "7:30 AM" },
+                { order: 2, name: "Deepika Restaurant", time: "7:40 AM" },
+                { order: 3, name: "Happy Resort", time: "7:50 AM" },
+                { order: 4, name: "AIIMS Mangalagiri – final drop-off", time: "8:00 AM" }
+              ]
+            }
+          ],
+          return: [
+            {
+              id: "dec11-return-bus1-5",
+              busName: "BUS 1 & 5",
+              startTime: "5:30 PM",
+              iconImg: "",
+              mapUrl: "",
+              stops: [
+                { order: 1, name: "AIIMS Mangalagiri", time: "5:30 PM" },
+                { order: 2, name: "Happy Resort", time: "5:35 PM" },
+                { order: 3, name: "Benz Circle", time: "5:55 PM" },
+                { order: 4, name: "DV Manor", time: "6:15 PM" },
+                { order: 5, name: "PVP Mall", time: "6:20 PM" }
+              ]
+            },
+            {
+              id: "dec11-return-bus2",
+              busName: "BUS 2",
+              startTime: "5:30 PM",
+              iconImg: "",
+              mapUrl: "",
+              stops: [
+                { order: 4, name: "AIIMS Mangalagiri", time: "5:30 PM" },
+                { order: 2, name: "Deepika Restaurant", time: "5:35 PM" },
+                { order: 3, name: "Happy Resort", time: "5:40 PM" },
+                { order: 1, name: "Fortune grand", time: "5:50 PM" }
+              ]
+            },
+            {
+              id: "dec11-return-bus3",
+              busName: "BUS 3",
+              startTime: "5:30 PM",
+              iconImg: "",
+              mapUrl: "",
+              stops: [
+                { order: 1, name: "AIIMS Mangalagiri", time: "5:30 PM" },
+                { order: 2, name: "Benz Circle", time: "5:45 PM" },
+                { order: 3, name: "Ramesh Hospitals", time: "5:50 PM" },
+                { order: 4, name: "Novotel", time: "5:55 PM" },
+                { order: 5, name: "NTR University", time: "6:00 PM" }
+              ]
+            },
+            {
+              id: "dec11-return-bus4",
+              busName: "BUS 4",
+              startTime: "5:30 PM",
+              iconImg: "",
+              mapUrl: "",
+              stops: [
+                { order: 1, name: "AIIMS Mangalagiri", time: "5:30 PM" },
+                { order: 2, name: "Varadhi", time: "5:45 PM" },
+                { order: 3, name: "Bus Stand", time: "5:50 PM" },
+                { order: 4, name: "Railway Station", time: "6:00 PM" },
+                { order: 5, name: "Lemon Tree, Vijayawada", time: "6:05 PM" }
+              ]
+            },
+            {
+              id: "dec11-return-ss-convention",
+              busName: "BUS 1 & 5 (SS Convention → AIIMS Mangalagiri)",
+              startTime: "11:00 PM",
+              badgeLabel: "LATE NIGHT SHUTTLE",
+              corridor: "SS Convention (Vijayawada) → AIIMS Mangalagiri",
+              iconImg: "",
+              mapUrl: "",
+              stops: [
+                { order: 1, name: "SS convention", time: "11:00 PM" },
+                { order: 2, name: "Fortune grand", time: "11:20 PM" },
+                { order: 3, name: "Deepika Restaurant", time: "11:25 PM" },
+                { order: 4, name: "Happy Resort", time: "11:30 PM" },
+                { order: 5, name: "AIIMS Mangalagiri – final drop-off", time: "11:40 PM" }
+              ]
+            }
+          ]
+        }
+      },
+
+      dec12: {
+        dayLabel: "DAY 4",
+        dateLabel: "12 Dec 2026",
+        fullDateLabel: "12 December 2026",
+        busBadge: "4 Buses",
+        trips: {
+          morning: [
+            {
+              id: "dec12-morning-bus1",
+              busName: "BUS 1",
+              startTime: "7:30 AM",
+              iconImg: "",
+              mapUrl: "https://www.google.com/maps/d/u/0/edit?mid=1LBJE5fQpsUEuG00w4fPU13vrQ2p7Vso&usp=sharing",
+              stops: [
+                { order: 1, name: "PVP Mall", time: "7:30 AM" },
+                { order: 2, name: "DV Manor", time: "7:35 AM" },
+                { order: 3, name: "Benz Circle", time: "7:45 AM" },
+                { order: 4, name: "Happy Resort", time: "8:05 AM" },
+                { order: 5, name: "AIIMS Mangalagiri – delegate drop-off", time: "8:15 AM" }
+              ]
+            },
+            {
+              id: "dec12-morning-bus2",
+              busName: "BUS 2",
+              startTime: "7:30 AM",
+              iconImg: "",
+              mapUrl: "https://www.google.com/maps/d/u/0/edit?mid=1qnVRszgm7xbm2QT9IupDzn1BHA6-c20&usp=sharing",
+              stops: [
+                { order: 1, name: "Fortune grand", time: "7:45 AM" },
+                { order: 2, name: "Deepika Restaurant", time: "7:55 AM" },
+                { order: 3, name: "Happy Resort", time: "8:05 AM" },
+                { order: 4, name: "AIIMS Mangalagiri – final drop-off", time: "8:15 AM" }
+              ]
+            },
+            {
+              id: "dec12-morning-bus3",
+              busName: "BUS 3",
+              startTime: "7:30 AM",
+              iconImg: "",
+              mapUrl: "https://www.google.com/maps/d/u/0/edit?mid=1qWnv7XBOPtTjMNR4DroCt9YSOqhTnrI&usp=sharing",
+              stops: [
+                { order: 1, name: "NTR University", time: "7:30 AM" },
+                { order: 2, name: "Novotel", time: "7:35 AM" },
+                { order: 3, name: "Ramesh Hospitals", time: "7:40 AM" },
+                { order: 4, name: "Benz Circle", time: "7:45 AM" },
+                { order: 5, name: "AIIMS Mangalagiri – delegate drop-off", time: "8:15 AM" }
+              ]
+            },
+            {
+              id: "dec12-morning-bus4",
+              busName: "BUS 4",
+              startTime: "7:30 AM",
+              iconImg: "",
+              mapUrl: "https://www.google.com/maps/d/u/0/edit?mid=1E_mGb98njYk405eo89CAjSWoF6UFGik&usp=sharing",
+              stops: [
+                { order: 1, name: "Lemon Tree, Vijayawada", time: "7:30 AM" },
+                { order: 2, name: "Railway station control room circle", time: "7:35 AM" },
+                { order: 3, name: "Bus Stand", time: "7:45 AM" },
+                { order: 4, name: "Varadhi", time: "8:00 AM" },
+                { order: 7, name: "AIIMS Mangalagiri – delegate drop-off", time: "8:15 AM" }
+              ]
+            }
+          ],
+          additional: [],
+          return: [
+            {
+              id: "dec12-return-bus1",
+              busName: "BUS 1",
+              startTime: "4:30 PM",
+              iconImg: "",
+              mapUrl: "",
+              stops: [
+                { order: 1, name: "AIIMS Mangalagiri", time: "4:30 PM" },
+                { order: 2, name: "Benz Circle", time: "4:55 PM" },
+                { order: 3, name: "DV Manor", time: "5:15 PM" },
+                { order: 4, name: "PVP Mall", time: "5:20 PM" }
+              ]
+            },
+            {
+              id: "dec12-return-bus2",
+              busName: "BUS 2",
+              startTime: "4:30 PM",
+              iconImg: "",
+              mapUrl: "",
+              stops: [
+                { order: 1, name: "AIIMS Mangalagiri", time: "4:30 PM" },
+                { order: 2, name: "Deepika Restaurant", time: "4:35 PM" },
+                { order: 3, name: "Happy Resort", time: "4:40 PM" },
+                { order: 4, name: "Fortune grand", time: "4:50 PM" }
+              ]
+            },
+            {
+              id: "dec12-return-bus3",
+              busName: "BUS 3",
+              startTime: "4:30 PM",
+              iconImg: "",
+              mapUrl: "",
+              stops: [
+                { order: 1, name: "AIIMS Mangalagiri", time: "4:30 PM" },
+                { order: 2, name: "Benz Circle", time: "4:45 PM" },
+                { order: 3, name: "Ramesh Hospitals", time: "4:50 PM" },
+                { order: 4, name: "Novotel", time: "4:55 PM" },
+                { order: 5, name: "NTR University", time: "5:00 PM" }
+              ]
+            },
+            {
+              id: "dec12-return-bus4",
+              busName: "BUS 4",
+              startTime: "4:30 PM",
+              iconImg: "",
+              mapUrl: "",
+              stops: [
+                { order: 1, name: "AIIMS Mangalagiri", time: "4:30 PM" },
+                { order: 2, name: "Varadhi", time: "4:45 PM" },
+                { order: 3, name: "Bus Stand", time: "4:55 PM" },
+                { order: 4, name: "Railway Station", time: "5:15 PM" },
+                { order: 5, name: "Lemon Tree, Vijayawada", time: "5:20 PM" }
+              ]
+            }
+          ]
+        }
+      }
+    };
+
+    // ==================== APPLICATION STATE ====================
+    let activeDate = "dec9";
+    let activeTab = "morning"; // "morning" | "additional" | "return"
+    let searchTerm = "";
+
+    // ==================== DOM REFERENCES ====================
+    const dateGridEl = document.getElementById("dateGrid");
+    const tripSwitcherEl = document.getElementById("tripSwitcher");
+    const searchInputEl = document.getElementById("searchInput");
+    const clearSearchBtnEl = document.getElementById("clearSearchBtn");
+    const sectionHeaderEl = document.getElementById("sectionHeader");
+    const returnCalloutEl = document.getElementById("returnCallout");
+    const cardsContainerEl = document.getElementById("cardsContainer");
+
+    // ==================== RENDER 4 CENTER-ALIGNED DATE CARDS ====================
+    function renderDates() {
+      dateGridEl.innerHTML = "";
+
+      Object.entries(TRANSPORT_DATA).forEach(([dateKey, dayObj]) => {
+        const isSelected = dateKey === activeDate;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", isSelected ? "true" : "false");
+
+        btn.className = isSelected
+          ? "flex flex-col items-center justify-center text-center py-3 px-2 rounded-xl border border-amber-400 bg-gradient-to-br from-[#0B1F3A] via-[#102E52] to-[#0D5C63] text-white shadow-md ring-2 ring-amber-400/70 transition-all cursor-pointer"
+          : "flex flex-col items-center justify-center text-center py-3 px-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-teal-50/70 hover:border-teal-300 text-slate-800 transition-all cursor-pointer";
+
+        btn.innerHTML = `
+          <span class="text-[10px] font-extrabold uppercase tracking-wider ${
+            isSelected ? "text-teal-200" : "text-slate-400"
+          }">${dayObj.dayLabel}</span>
+          <span class="text-sm sm:text-base font-extrabold tracking-tight mt-0.5">${dayObj.dateLabel}</span>
+          <span class="mt-1.5 inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+            isSelected
+              ? "bg-amber-400/20 text-[#FBBF24] border border-amber-300/30"
+              : "bg-white text-slate-700 border border-slate-200"
+          }">${dayObj.busBadge}</span>
+        `;
+
+        btn.addEventListener("click", () => {
+          activeDate = dateKey;
+          const nextDay = TRANSPORT_DATA[activeDate];
+          const hasAdditional = nextDay.trips.additional && nextDay.trips.additional.length > 0;
+          if (activeTab === "additional" && !hasAdditional) {
+            activeTab = "morning";
+          }
+          renderAll();
+        });
+
+        dateGridEl.appendChild(btn);
+      });
+    }
+
+    // ==================== RENDER SEGMENTED TRIP SWITCHER ====================
+    function renderSwitcher() {
+      const dayObj = TRANSPORT_DATA[activeDate];
+      const hasAdditional = dayObj.trips.additional && dayObj.trips.additional.length > 0;
+
+      if (!hasAdditional && activeTab === "additional") {
+        activeTab = "morning";
+      }
+
+      if (hasAdditional) {
+        // 3-column switcher for 10 Dec & 11 Dec with stacked 2-line labels
+        const tabs = [
+          { key: "morning", line1: "Morning", line2: "Trips", activeColor: "text-[#0B1F3A] ring-teal-500" },
+          { key: "additional", line1: "Additional", line2: "Trips", activeColor: "text-[#0B1F3A] ring-amber-500" },
+          { key: "return", line1: "Return", line2: "Trips", activeColor: "text-[#0B1F3A] ring-indigo-500" }
+        ];
+
+        tripSwitcherEl.innerHTML = `
+          <div class="grid grid-cols-3 gap-1.5 p-1.5 bg-slate-200/80 rounded-xl">
+            ${tabs
+              .map((t) => {
+                const isCurrent = t.key === activeTab;
+                return `
+                  <button
+                    type="button"
+                    data-tab="${t.key}"
+                    role="tab"
+                    aria-selected="${isCurrent ? "true" : "false"}"
+                    class="flex flex-col items-center justify-center leading-tight py-2 px-1 text-xs sm:text-sm font-semibold rounded-lg transition-all cursor-pointer ${
+                      isCurrent
+                        ? `bg-white shadow-sm ring-1 ${t.activeColor}`
+                        : "text-slate-600 hover:text-slate-900"
+                    }"
+                  >
+                    <span>${t.line1}</span>
+                    <span>${t.line2}</span>
+                  </button>
+                `;
+              })
+              .join("")}
+          </div>
+        `;
+      } else {
+        // 2-column switcher for 9 Dec & 12 Dec
+        const tabs = [
+          { key: "morning", label: "Morning Trips", activeColor: "text-[#0B1F3A] ring-teal-500" },
+          { key: "return", label: "Return Trips", activeColor: "text-[#0B1F3A] ring-indigo-500" }
+        ];
+
+        tripSwitcherEl.innerHTML = `
+          <div class="grid grid-cols-2 gap-1.5 p-1.5 bg-slate-200/80 rounded-xl">
+            ${tabs
+              .map((t) => {
+                const isCurrent = t.key === activeTab;
+                return `
+                  <button
+                    type="button"
+                    data-tab="${t.key}"
+                    role="tab"
+                    aria-selected="${isCurrent ? "true" : "false"}"
+                    class="flex items-center justify-center py-2.5 px-2 text-xs sm:text-sm font-semibold rounded-lg transition-all cursor-pointer ${
+                      isCurrent
+                        ? `bg-white shadow-sm ring-1 ${t.activeColor}`
+                        : "text-slate-600 hover:text-slate-900"
+                    }"
+                  >
+                    ${t.label}
+                  </button>
+                `;
+              })
+              .join("")}
+          </div>
+        `;
+      }
+
+      tripSwitcherEl.querySelectorAll("button[data-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeTab = btn.getAttribute("data-tab");
+          renderAll();
+        });
+      });
+    }
+
+    // ==================== HIGHLIGHT SEARCH TERM ====================
+    function highlightMatch(text, query) {
+      if (!query) return text;
+      const safe = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return text.replace(
+        new RegExp(`(${safe})`, "gi"),
+        `<mark class="bg-amber-200 text-slate-950 px-1 rounded font-semibold">$1</mark>`
+      );
+    }
+
+    // ==================== RENDER CORRIDOR HEADER & BUS CARDS ====================
+    function renderCards() {
+      const dayObj = TRANSPORT_DATA[activeDate];
+      const list = dayObj.trips[activeTab] || [];
+      const query = searchTerm.trim();
+      const lowerQuery = query.toLowerCase();
+
+      const isReturn = activeTab === "return";
+      const isAdditional = activeTab === "additional";
+
+      // Centered Section Heading & Summary Pill
+      const corridorTitle = isReturn
+        ? "AIIMS Mangalagiri → Vijayawada"
+        : "Vijayawada → AIIMS Mangalagiri";
+
+      let routeLabel = "Morning Routes";
+      let pillStyle = "bg-teal-50 text-teal-800 border-teal-200";
+
+      if (isAdditional) {
+        routeLabel = "Additional Morning Routes";
+        pillStyle = "bg-amber-50 text-amber-800 border-amber-200";
+      } else if (isReturn) {
+        routeLabel = "Return Routes";
+        pillStyle = "bg-indigo-50 text-indigo-800 border-indigo-200";
+      }
+
+      sectionHeaderEl.innerHTML = `
+        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">
+          ${corridorTitle}
+        </h3>
+        <span class="mt-1.5 inline-flex items-center justify-center px-3.5 py-1 rounded-full text-xs font-bold border ${pillStyle}">
+          ${list.length} ${routeLabel} • ${dayObj.fullDateLabel}
+        </span>
+      `;
+
+      // Toggle Return Trips Informational Banner
+      returnCalloutEl.classList.toggle("hidden", !isReturn);
+
+      // Filter buses in real time
+      const filtered = list.filter((bus) => {
+        if (!lowerQuery) return true;
+        if (bus.busName.toLowerCase().includes(lowerQuery)) return true;
+        if (bus.startTime.toLowerCase().includes(lowerQuery)) return true;
+        if (bus.corridor && bus.corridor.toLowerCase().includes(lowerQuery)) return true;
+        if (bus.badgeLabel && bus.badgeLabel.toLowerCase().includes(lowerQuery)) return true;
+        return bus.stops.some(
+          (s) =>
+            s.name.toLowerCase().includes(lowerQuery) ||
+            s.time.toLowerCase().includes(lowerQuery)
+        );
+      });
+
+      cardsContainerEl.innerHTML = "";
+
+      if (filtered.length === 0) {
+        cardsContainerEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm">
+            <p class="text-base font-bold text-slate-800">No buses or stops match "${query}"</p>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">Try searching for Benz Circle, Novotel, PVP Mall, or Bus 1.</p>
+            <button
+              id="resetEmptyBtn"
+              type="button"
+              class="mt-4 px-4 py-2 rounded-xl bg-[#0B1F3A] hover:bg-slate-800 text-white text-xs font-bold transition cursor-pointer"
+            >
+              Clear Search
+            </button>
+          </div>
+        `;
+        document.getElementById("resetEmptyBtn").addEventListener("click", () => {
+          searchTerm = "";
+          searchInputEl.value = "";
+          clearSearchBtnEl.classList.add("hidden");
+          renderCards();
+        });
+        return;
+      }
+
+      const grid = document.createElement("div");
+      grid.className = "grid grid-cols-1 md:grid-cols-2 gap-5";
+
+      filtered.forEach((bus, idx) => {
+        const hasIcon = bus.iconImg && bus.iconImg.trim() !== "";
+        const isBanquetShuttle = bus.id === "dec11-return-ss-convention";
+
+        const topBarColor = isAdditional
+          ? "bg-amber-500"
+          : isBanquetShuttle
+          ? "bg-amber-500"
+          : isReturn
+          ? "bg-indigo-600"
+          : "bg-teal-600";
+
+        const badgeColor = isAdditional
+          ? "bg-amber-100 text-amber-800 border-amber-200"
+          : isReturn
+          ? "bg-indigo-100 text-indigo-800 border-indigo-200"
+          : "bg-teal-100 text-teal-800 border-teal-200";
+
+        const headerBadge = hasIcon
+          ? `<img src="${bus.iconImg}" alt="${bus.busName}" class="w-10 h-10 rounded-xl object-contain bg-slate-50 border border-slate-200 p-1 shrink-0" onerror="this.style.display='none'" />`
+          : `<div class="w-10 h-10 rounded-xl border ${badgeColor} flex items-center justify-center font-black text-sm shrink-0">
+              #${idx + 1}
+            </div>`;
+
+        const stopsMarkup = bus.stops
+          .map((item, sIdx) => {
+            const isFirst = sIdx === 0;
+            const isLast = sIdx === bus.stops.length - 1;
+
+            let circleClass = "bg-white border-2 border-teal-500 text-teal-700";
+            if (isReturn) circleClass = "bg-white border-2 border-indigo-400 text-indigo-700";
+            if (isFirst) circleClass = isReturn ? "bg-indigo-600 text-white" : "bg-teal-600 text-white";
+            if (isLast) circleClass = "bg-[#0B1F3A] text-[#FBBF24]";
+
+            return `
+              <li class="relative flex items-start justify-between gap-3 ${!isLast ? "pb-3.5" : ""}">
+                ${
+                  !isLast
+                    ? `<span aria-hidden="true" class="absolute left-[11px] top-6 bottom-0 w-0.5 bg-slate-200"></span>`
+                    : ""
+                }
+                <div class="flex items-start gap-3 min-w-0">
+                  <span class="relative z-10 w-6 h-6 rounded-full text-[11px] font-extrabold flex items-center justify-center shrink-0 ${circleClass}">
+                    ${item.order}
+                  </span>
+                  <span class="pt-0.5 text-sm leading-snug ${
+                    isLast
+                      ? "font-extrabold text-[#0B1F3A]"
+                      : isFirst
+                      ? "font-bold text-slate-900"
+                      : "font-medium text-slate-700"
+                  }">
+                    ${highlightMatch(item.name, query)}
+                  </span>
+                </div>
+                <span class="shrink-0 px-2.5 py-0.5 rounded-lg text-xs font-bold ${
+                  isLast
+                    ? "bg-[#0B1F3A] text-[#FBBF24]"
+                    : "bg-slate-100 text-slate-800 border border-slate-200"
+                }">
+                  ${highlightMatch(item.time, query)}
+                </span>
+              </li>
+            `;
+          })
+          .join("");
+
+        const lateNightBadgeMarkup = bus.badgeLabel
+          ? `<div class="mb-3 flex items-center justify-center">
+              <span class="px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-[11px] font-extrabold uppercase tracking-wider">
+                ${highlightMatch(bus.badgeLabel, query)}
+              </span>
+            </div>`
+          : "";
+
+        let footerMarkup = "";
+        if (isReturn) {
+          const returnBadgeText = isBanquetShuttle
+            ? "Board at SS Convention • Late Night Shuttle"
+            : "Board at AIIMS Campus • Reverse Drop-Off Route";
+          footerMarkup = `
+            <div class="w-full py-2.5 px-3.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-950 text-xs sm:text-[13px] font-bold text-center">
+              ${returnBadgeText}
+            </div>
+          `;
+        } else {
+          footerMarkup = `
+            <a
+              href="${bus.mapUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-gradient-to-r from-[#0B1F3A] to-[#0D5C63] hover:from-[#102E52] hover:to-[#0f6d75] text-white text-sm font-bold shadow-sm transition-all"
+            >
+              <svg class="w-4 h-4 text-[#FBBF24] shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>Open Route on Google Maps</span>
+              <svg class="w-3.5 h-3.5 opacity-85 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          `;
+        }
+
+        const card = document.createElement("article");
+        card.id = bus.id;
+        card.className =
+          "bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden";
+
+        card.innerHTML = `
+          <div>
+            <div class="h-1 w-full ${topBarColor}"></div>
+            <div class="px-4 sm:px-5 py-3.5 bg-slate-50/80 border-b border-slate-100 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-3 min-w-0">
+                ${headerBadge}
+                <div class="min-w-0">
+                  <h4 class="text-base font-extrabold text-slate-900 leading-snug">
+                    ${highlightMatch(bus.busName, query)}
+                  </h4>
+                  <p class="text-[11px] font-semibold text-slate-500">
+                    ${bus.stops.length} Stops
+                  </p>
+                </div>
+              </div>
+              <span class="shrink-0 px-3 py-1 rounded-full text-xs font-extrabold bg-[#0B1F3A] text-[#FBBF24]">
+                Starts ${highlightMatch(bus.startTime, query)}
+              </span>
+            </div>
+
+            <div class="px-4 sm:px-5 py-4">
+              ${lateNightBadgeMarkup}
+              <ol class="list-none m-0 p-0">
+                ${stopsMarkup}
+              </ol>
+            </div>
+          </div>
+
+          <div class="px-4 sm:px-5 pb-4 pt-1">
+            ${footerMarkup}
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      cardsContainerEl.appendChild(grid);
+    }
+
+    function renderAll() {
+      renderDates();
+      renderSwitcher();
+      renderCards();
+    }
+
+    // ==================== SEARCH EVENTS ====================
+    searchInputEl.addEventListener("input", (e) => {
+      searchTerm = e.target.value;
+      clearSearchBtnEl.classList.toggle("hidden", searchTerm.trim().length === 0);
+      renderCards();
+    });
+
+    clearSearchBtnEl.addEventListener("click", () => {
+      searchTerm = "";
+      searchInputEl.value = "";
+      clearSearchBtnEl.classList.add("hidden");
+      searchInputEl.focus();
+      renderCards();
+    });
+
+    // ==================== INITIALIZE ====================
+    renderAll();
+  </script>
+</body>
+</html>
